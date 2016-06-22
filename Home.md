@@ -76,7 +76,7 @@ The following table includes the broker configuration parameters and description
 
 | YAML Parameter     | Environment Variable       | Description                                        |
 | ------------------ |:--------------------------:| -------------------------------------------------- |
-| management-endpoint | BROKER_MANAGEMENT_ENDPOINT | The ECS management API URI (https://<ip>:<port>). This provides access from the broker to the management API of the ECS.  Typically this service runs on port `4443` of the ECS, but may be different if using a "local traffic manager" or "load balancer" between the Cloud Foundry Foundation and the ECS. |
+| management-endpoint | BROKER_MANAGEMENT_ENDPOINT | The ECS management API URI. This provides access from the broker to the management API of the ECS.  Typically this service runs on port `4443` of the ECS, but may be different if using a "local traffic manager" or "load balancer" between the Cloud Foundry Foundation and the ECS.  The API is only accessible via HTTPS.|
 | replication-group   | BROKER_REPLICATION_GROUP   | Name (not ID) of replication group.  This global setting specifies the replication group that this broker will use for creation of buckets or namespaces.|
 | namespace          | BROKER_NAMESPACE           | When using CF to create buckets (not namespaces) this is the namespace used.  This namespace will also be used for the repository bucket, where ECS stores CF created metadata for the buckets & namespaces.| 
 | base-url            | BROKER_BASE_URL            | ECS Base URL name.  This is the base URL configured in the ECS appliance that is used to connect via data service protocols (like S3).  If none is specified, a default will be used. If none is configured, and if the `objectEndpoint` parameter is not used, then the broker will error. The broker makes use of the base URL configuration to properly configure URLs when namespaces are used.  In cases in which a load balancer or local traffic manager is used, the object endpoint can be overridden to match the correct name using the `objectEndpoint` parameter| 
@@ -89,3 +89,27 @@ The following table includes the broker configuration parameters and description
 | prefix             | BROKER_PREFIX              | Any broker created object users, buckets or namespaces will have this prefix applied to them upon creation.|
 | broker-api-version   | BROKER_BROKER_API_VERSION  | This is the API version advertised by the broker to Cloud Foundry.  It should typically match the maximum version of the service broker API supported by the Cloud Foundry revision.|
 | certificate        | BROKER_CERTIFICATE         | This is the SSL certificate used by the broker when communicating with the ECS management API. This is only used when the ECS management API/GUI is configured with a self-signed certificate.  When SSL termination is done by a local traffic manager or load balancer, or the certificate is signed by a trust accessible from Cloud Foundry, this parameter is _not_ required. The certificate should be added in PEM format, and can be exported from the ECS GUI using a web browser, or downloaded from CURL/WGET and converted to PEM X509 with openssl.|
+
+### Catalog Configuration
+
+TODO
+
+## Deploying your service broker
+
+TODO
+
+## Running multiple ECS service brokers
+
+TODO
+
+## Creating Cloud Foundry services instances with the ECS service broker
+
+TODO
+
+## Binding ECS services to Cloud Foundry applications
+
+TODO
+
+## Using ECS services in Cloud Foundry applications
+
+TODO
