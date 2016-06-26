@@ -43,7 +43,7 @@ applications:
     SECURITY_USER_PASSWORD: password
 ```
 
-[Top](https://github.com/emccode/ecs-cf-service-broker/wiki/Home/_edit#welcome-to-the-ecs-cf-service-broker-wiki)
+[Top](https://github.com/emccode/ecs-cf-service-broker/wiki/Home/welcome-to-the-ecs-cf-service-broker-wiki)
 
 ### Broker Configuration
 
@@ -96,7 +96,7 @@ The following table includes the broker configuration parameters and description
 | repository-service-id| BROKER_REPOSITORY_SERVICE_ID | Services are defined in the catalog configuration of the broker.  The `repository-service-id` parameter references the specific service that will be used when creating the repository bucket for Cloud Foundry service metadata.|
 | repository-plan-id| BROKER_REPOSITORY_PLAN_ID | Plans are defined within a specific services in the catalog configuration of the broker.  The `repository-plan-id` parameter references the specific plan that will be used when creating the repository bucket for Cloud Foundry metadata.|
 
-[Top](https://github.com/emccode/ecs-cf-service-broker/wiki/Home/_edit#welcome-to-the-ecs-cf-service-broker-wiki)
+[Top](https://github.com/emccode/ecs-cf-service-broker/wiki/Home/#welcome-to-the-ecs-cf-service-broker-wiki)
 
 ### Catalog Configuration
 
