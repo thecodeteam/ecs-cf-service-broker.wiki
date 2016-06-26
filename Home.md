@@ -43,6 +43,8 @@ applications:
     SECURITY_USER_PASSWORD: password
 ```
 
+[Top](https://github.com/emccode/ecs-cf-service-broker/wiki/Home/_edit#welcome-to-the-ecs-cf-service-broker-wiki)
+
 ### Broker Configuration
 
 The broker configuration provides connectivity information, so that the broker has enough information to address the ECS appliance, create namespaces & buckets based on the services & plans that to which the Cloud Foundry users have access.  There are also a couple of parameters that customize behavior for the Cloud Foundry implementation itself.
@@ -56,6 +58,8 @@ broker:
   replication-group: rg1
   management-endpoint: https://myecsappliance.domain.com:4443
   base-url: MyAwesomeBaseUrl
+  repository-service-id: f3cbab6a-5172-4ff1-a5c7-72990f0ce2aa
+  repository-plan-id: 89d20694-9ab0-4a98-bc6a-868d6d4ecf31
 ```
 
 This can also be configured via a environment variable in the Cloud Foundry `manifest.yml` file like so:
@@ -89,6 +93,10 @@ The following table includes the broker configuration parameters and description
 | prefix             | BROKER_PREFIX              | Any broker created object users, buckets or namespaces will have this prefix applied to them upon creation.|
 | broker-api-version   | BROKER_BROKER_API_VERSION  | This is the API version advertised by the broker to Cloud Foundry.  It should typically match the maximum version of the service broker API supported by the Cloud Foundry revision.|
 | certificate        | BROKER_CERTIFICATE         | This is the SSL certificate used by the broker when communicating with the ECS management API. This is only used when the ECS management API/GUI is configured with a self-signed certificate.  When SSL termination is done by a local traffic manager or load balancer, or the certificate is signed by a trust accessible from Cloud Foundry, this parameter is _not_ required. The certificate should be added in PEM format, and can be exported from the ECS GUI using a web browser, or downloaded from CURL/WGET and converted to PEM X509 with openssl.|
+| repository-service-id| BROKER_REPOSITORY_SERVICE_ID | Services are defined in the catalog configuration of the broker.  The `repository-service-id` parameter references the specific service that will be used when creating the repository bucket for Cloud Foundry service metadata.|
+| repository-plan-id| BROKER_REPOSITORY_PLAN_ID | Plans are defined within a specific services in the catalog configuration of the broker.  The `repository-plan-id` parameter references the specific plan that will be used when creating the repository bucket for Cloud Foundry metadata.|
+
+[Top](https://github.com/emccode/ecs-cf-service-broker/wiki/Home/_edit#welcome-to-the-ecs-cf-service-broker-wiki)
 
 ### Catalog Configuration
 
