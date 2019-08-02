@@ -19,7 +19,7 @@ ecsConnection:  // this secret is for your ECS management credentials
 ```
 
 ## templates/configmap.yaml
-This file defines the spring application.yml the broker will use. It contains details of the ecs connection and defines the desired service plans. Below we finish the ecs connection buy filling out the remaining details such as the endpoints, namespace, etc. the `prefix` value prefixes the automated bucket and object names with a human readable or distinguishing name. For example `production-`.
+This file defines the spring application.yml file the broker will use. It contains details of the ecs connection and defines the desired service plans. Below we finish the ecs connection buy filling out the remaining details such as the endpoints, namespace, etc. the `prefix` value prefixes the automated bucket and object names with a human readable or distinguishing name. For example `production-`.
 ```
     broker:
       object-endpoint: "https://object.ecstestdrive.com"  // change this to your object endpoint
@@ -28,7 +28,7 @@ This file defines the spring application.yml the broker will use. It contains de
       replication-group: ecstestdrivegeo  // ecs replication group
       prefix: kubetesting-  // desired prefix (optional)
 ```
-Below the connection settings is the catalog block. This block is where the catalog is defined. We have predefined to services and two plans in the provided chart. They can be served by changing the `active` field to "true" but cna be freely discarded or edited as desired.
+Below the connection settings is the catalog block. This block is where the catalog is defined. We have predefined two services and two plans in the provided chart. They can be served by changing the `active` field to "true" but can be freely discarded or edited as desired.
 ```
    catalog:
       services:
