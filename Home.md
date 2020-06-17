@@ -110,14 +110,33 @@ TODO
 
 TODO
 
-## Creating Cloud Foundry services instances with the ECS service broker
+## ECS Service Broker for Cloud Foundry
 
-TODO
+Consult [Using ECS Service Broker for VMware Tanzu](https://docs.pivotal.io/partners/ecs-service-broker/using.html) page on VMWare Partner documentation portal. See the [Managing Service Instances with the cf CLI](https://docs.pivotal.io/platform/application-service/2-9/devguide/services/managing-services.html) page to get generic knowledge on how to use CF CLI tools.
 
-## Binding ECS services to Cloud Foundry applications
+### Enabling service plans
+By default, services for new brokers are not enabled in marketplace until they are not enabled by administrator. To enable them, first check the name of your service broker in the Cloud Foundry instance and namespace:
 
-TODO
+```
+cf service-brokers
+```
 
-## Using ECS services in Cloud Foundry applications
+Then run 'cf service-access' to see the list of services provided by each service broker. Notice the 'access' column - if it shows 'none', the service cannot be used. Run the 'enable-service-access' command to open access, with '-b' option if any of services has duplicate names for different brokers:
 
-TODO
+```
+cf enable-service-access ecs-bucket -b ecs-broker
+cf enable-service-access ecs-namespace -b ecs-broker
+```
+
+Then, use the 'marketplace' command to list all accessible services with plans offered by broker:
+
+```
+cf marketplace
+```
+
+Use the 'create-service' command to create a named service instance: 'cf create-service SERVICE PLAN INSTANCE_NAME'
+```
+cf create-service ecs-bucket 100gb test-bucket
+```
+
+List created services with 'cf services' to see if it shows new entry ('test-bucket' in our example).
