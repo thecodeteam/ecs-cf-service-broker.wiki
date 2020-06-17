@@ -112,7 +112,7 @@ TODO
 
 ## ECS Service Broker for Cloud Foundry
 
-Consult [Using ECS Service Broker for VMware Tanzu](https://docs.pivotal.io/partners/ecs-service-broker/using.html) page on VMWare Partner documentation portal. See the [Managing Service Instances with the cf CLI](https://docs.pivotal.io/platform/application-service/2-9/devguide/services/managing-services.html) page to get generic knowledge on how to use CF CLI tools.
+Consult [Using ECS Service Broker for VMware Tanzu](https://docs.pivotal.io/partners/ecs-service-broker/using.html) page on VMWare Partner documentation portal. See the [Managing Service Instances with the cf CLI](https://docs.pivotal.io/platform/application-service/2-9/devguide/services/managing-services.html) page to get generic understanging about CF CLI tools usage scenarios.
 
 ### Enabling service plans
 By default, services for new brokers are not enabled in marketplace until they are not enabled by administrator. To enable them, first check the name of your service broker in the Cloud Foundry instance and namespace:
@@ -140,3 +140,18 @@ cf create-service ecs-bucket 100gb test-bucket
 ```
 
 List created services with 'cf services' to see if it shows new entry ('test-bucket' in our example).
+
+
+### Bucket service instances
+
+TODO
+
+### Namespace service instances
+
+If you need a namespace access for deployed application, you need to create Namespace service plan and use it to create service instance. Then, create a binding for your application.
+On instance creation, broker calls ECS to create a namespace with (optional) quota and retention class parameters. Then, on instance binding, a user is created and it's credentials are returned to CF.
+
+
+### Remote Connect service instances
+
+TODO
