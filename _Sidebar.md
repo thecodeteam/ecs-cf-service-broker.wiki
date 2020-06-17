@@ -4,6 +4,4 @@
   - [Catalog Configuration](https://github.com/emccode/ecs-cf-service-broker/wiki#catalog-configuration)
 * [Deploying your broker](https://github.com/emccode/ecs-cf-service-broker/wiki#deploying-your-service-broker)
 * [Running multiple ECS service brokers](https://github.com/emccode/ecs-cf-service-broker/wiki#running-multiple-ecs-service-brokers)
-* [Creating Cloud Foundry Services](https://github.com/emccode/ecs-cf-service-broker/wiki#creating-cloud-foundry-services-instances-with-the-ecs-service-broker)
-* [Binding services to Cloud Foundry apps](https://github.com/emccode/ecs-cf-service-broker/wiki#binding-ecs-services-to-cloud-foundry-applications)
-* [Using ECS services in a Cloud Foundry app](https://github.com/emccode/ecs-cf-service-broker/wiki#using-ecs-services-in-cloud-foundry-applications)
+* [Creating Cloud Foundry Services](https://github.com/thecodeteam/ecs-cf-service-broker/wiki#ecs-service-broker-for-cloud-foundry)
