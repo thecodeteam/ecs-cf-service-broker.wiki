@@ -121,7 +121,7 @@ By default, services for new brokers are not enabled in marketplace until they a
 cf service-brokers
 ```
 
-Then run 'cf service-access' to see the list of services provided by each service broker. Notice the 'access' column - if it shows 'none', the service cannot be used. Run the 'enable-service-access' command to open access, with '-b' option if any of services has duplicate names for different brokers:
+Then run `cf service-access` to see the list of services provided by each service broker. Notice the `access` column - if it shows `none`, the service cannot be used. Run the 'enable-service-access' command to open access, with `-b` option if any of services has duplicate names for different brokers:
 
 ```
 cf enable-service-access ecs-bucket -b ecs-broker
@@ -149,7 +149,7 @@ TODO
 ### Namespace service instances
 
 If you need a namespace access for deployed application, you need to create Namespace service plan and use it to create service instance. Then, create a binding for your application.
-On instance creation, broker calls ECS to create a namespace with (optional) quota and retention class parameters. Then, on instance binding, a user is created and it's credentials are returned to CF.
+On instance creation, broker calls ECS to create a namespace with (optional) quota and retention class parameters. Then, on instance binding, an S3 user is created and it's credentials are returned to CF and will be passed as environment variables to the app (see [Obtain Service Instance Access Credentials](https://docs.pivotal.io/partners/ecs-service-broker/using.html#obtain)).
 
 
 ### Remote Connect service instances
