@@ -148,7 +148,11 @@ TODO
 
 ### Namespace service instances
 
-If you need a namespace access for deployed application, you need to create Namespace service plan and use it to create service instance. Then, create a binding for your application.
+If you need a namespace access for deployed application, you need to 
+* create Namespace service plan
+* use it to create service instance.
+* create a binding for your application.
+
 On instance creation, broker calls ECS to create a namespace with (optional) quota and retention class parameters. Then, on instance binding, an S3 user is created and it's credentials are returned to CF and will be passed as environment variables to the app (see [Obtain Service Instance Access Credentials](https://docs.pivotal.io/partners/ecs-service-broker/using.html#obtain)).
 
 
