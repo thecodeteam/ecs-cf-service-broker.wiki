@@ -6,7 +6,7 @@ The ECS Cloud Foundry Service broker uses [Spring Configuration](http://docs.spr
 
 Spring configurations specified in the `application.yml` can support multiple [profiles](http://docs.spring.io/spring-boot/docs/current/reference/html/howto-properties-and-configuration.html#howto-set-active-spring-profiles) which can set at runtime with a system property, `spring.profiles.active` (using the `-D` command-line flag) or with an environment variable, `SPRING_PROFILES_ACTIVE`.  The default [configuration file](https://github.com/spiegela/ecs-cf-service-broker/blob/master/src/main/resources/application.yml) includes a `development` profile, and leaves a placeholder for a production profile.
 
-To set the profile in the broken when run as a Cloud Foundry application, simply set the profile in the application manifest like so:
+To set the profile in the broker when run as a Cloud Foundry application, simply set the profile in the application manifest like so:
 
 ```yaml
 ---
